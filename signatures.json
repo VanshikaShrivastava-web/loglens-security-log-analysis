@@ -1,0 +1,17 @@
+[
+  {
+    "id": "sqli",
+    "pattern": "(?i)(union\\s+select|or\\s+1\\s*=\\s*1)",
+    "severity": "high"
+  },
+  {
+    "id": "xss",
+    "pattern": "(?i)<script\\b",
+    "severity": "high"
+  },
+  {
+    "id": "traversal",
+    "pattern": "(?:\\.\\./){2,}",
+    "severity": "high"
+  }
+]
