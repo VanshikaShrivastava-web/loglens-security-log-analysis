@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07051a">
+  <title>LogLens — Security Log Intelligence</title>
+  <style>
+    :root { --ink:#07051a; --obs:#0b0f26; --panel:rgba(15,22,51,.76); --line:rgba(148,163,184,.18); --muted:#91a0bf; --white:#f8fbff; --blue:#2563eb; --cyan:#38bdf8; --violet:#8b5cf6; --good:#5eead4; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--white); background:radial-gradient(circle at 85% 0%,#18245c 0,transparent 34rem),radial-gradient(circle at 5% 35%,#12173f 0,transparent 31rem),var(--ink); font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    body:before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.24; background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px); background-size:42px 42px; mask-image:linear-gradient(to bottom,#000,transparent 80%); }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1180px,calc(100% - 40px)); margin:auto; position:relative; }
+    .nav { height:78px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; letter-spacing:-.03em; font-size:19px; }
+    .mark { display:grid; place-items:center; width:33px; height:33px; border-radius:10px; color:#fff; background:linear-gradient(135deg,var(--blue),var(--cyan)); box-shadow:0 0 24px #2563eb88; font-size:14px; }
+    .navlinks { display:flex; gap:23px; color:var(--muted); font-size:13px; }
+    .navlinks a:hover { color:var(--white); }
+    .eyebrow { color:var(--cyan); font:700 11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.16em; text-transform:uppercase; }
+    .hero { padding:105px 0 92px; max-width:930px; }
+    h1 { margin:20px 0 23px; max-width:900px; font-size:clamp(42px,6.2vw,78px); line-height:1.03; letter-spacing:-.065em; }
+    h1 span { color:var(--cyan); text-shadow:0 0 36px #38bdf855; }
+    .lead { color:#bac7e3; max-width:720px; font-size:19px; line-height:1.65; }
+    .actions { display:flex; flex-wrap:wrap; gap:13px; margin-top:31px; }
+    .btn { display:inline-flex; align-items:center; gap:9px; padding:12px 18px; border:1px solid var(--line); border-radius:9px; font-weight:700; font-size:13px; transition:.2s; }
+    .btn.primary { background:linear-gradient(135deg,var(--blue),#1d4ed8); box-shadow:0 12px 30px #1d4ed844; border-color:#60a5fa66; }
+    .btn:hover { transform:translateY(-2px); border-color:#60a5fa88; }
+    .status { display:inline-flex; align-items:center; gap:8px; margin-top:34px; color:#a8b4d0; font:12px ui-monospace,monospace; }
+    .dot { width:7px;height:7px;border-radius:50%; background:var(--good); box-shadow:0 0 12px var(--good); }
+    section { padding:80px 0; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:30px; margin-bottom:27px; }
+    h2 { margin:8px 0 0; font-size:clamp(26px,3.4vw,42px); line-height:1.1; letter-spacing:-.045em; }
+    .section-copy { max-width:430px; color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:13px; }
+    .card { background:linear-gradient(145deg,rgba(21,30,67,.78),rgba(9,14,37,.82)); border:1px solid var(--line); border-radius:16px; padding:23px; box-shadow:inset 0 1px #ffffff0a,0 16px 45px #00000022; }
+    .pillar { min-height:235px; }
+    .number { color:var(--cyan); font:700 12px ui-monospace,monospace; }
+    h3 { margin:19px 0 10px; font-size:18px; line-height:1.25; }
+    p { color:var(--muted); margin:0; }
+    .tag { display:inline-block; margin-top:18px; color:#b7c5e7; font:11px ui-monospace,monospace; }
+    .pipeline { overflow:hidden; padding:24px; }
+    .pipeline svg { width:100%; min-width:700px; display:block; }
+    .diagram-wrap { overflow:auto; }
+    .route-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:13px; }
+    .route { min-height:155px; }
+    .route code { color:var(--cyan); font:700 12px ui-monospace,monospace; }
+    .gallery { display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:13px; }
+    .shot { min-height:210px; padding:0; overflow:hidden; position:relative; background:#080d20; }
+    .shot:first-child { grid-row:span 2; min-height:433px; }
+    .shot img { width:100%; height:100%; min-height:210px; display:block; object-fit:cover; opacity:.9; }
+    .shot:first-child img { min-height:433px; }
+    .fallback { position:absolute; inset:0; display:grid; place-items:center; text-align:center; padding:25px; background:radial-gradient(circle at 50% 30%,#1d397f88,transparent 55%),#0a1029; }
+    .fallback strong { display:block; color:#dce8ff; font-size:17px; }
+    .fallback span { color:var(--muted); font:11px ui-monospace,monospace; }
+    .shot img:not([src=""]) + .fallback { display:none; }
+    .split { display:grid; grid-template-columns:1.15fr .85fr; gap:15px; align-items:stretch; }
+    pre { margin:20px 0 0; padding:18px; overflow:auto; border-radius:10px; color:#c7d8ff; background:#050817; border:1px solid var(--line); font:12px/1.8 ui-monospace,SFMono-Regular,monospace; }
+    .cred { border-color:#2563eb66; background:linear-gradient(145deg,#10255b99,#0a102b); }
+    .cred code { display:block; color:#dbeafe; margin-top:12px; font:13px ui-monospace,monospace; }
+    footer { padding:40px 0 55px; color:#7280a4; border-top:1px solid var(--line); font-size:12px; display:flex; justify-content:space-between; gap:15px; }
+    @media (max-width:850px) { .grid { grid-template-columns:repeat(2,1fr); } .route-grid { grid-template-columns:repeat(2,1fr); } .gallery { grid-template-columns:1fr 1fr; } .shot:first-child { grid-row:auto; min-height:260px; grid-column:span 2; } .shot:first-child img { min-height:260px; } .split { grid-template-columns:1fr; } }
+    @media (max-width:580px) { .wrap { width:min(100% - 28px,1180px); } .navlinks { display:none; } .hero { padding:70px 0; } .grid,.route-grid,.gallery { grid-template-columns:1fr; } .shot:first-child { grid-column:auto; } .section-head { display:block; } section { padding:55px 0; } footer { display:block; } }
+  </style>
+</head>
+<body>
+  <header class="wrap nav"><a class="brand" href="#top"><span class="mark">L</span> LogLens <span class="eyebrow" style="margin-left:4px">/ portfolio</span></a><nav class="navlinks"><a href="#architecture">Architecture</a><a href="#console">Console</a><a href="#gallery">Screenshots</a><a href="#quickstart">Quickstart</a></nav></header>
+  <main id="top" class="wrap">
+    <section class="hero"><div class="eyebrow">// security observability · local-first intelligence</div><h1>LogLens — <span>Real-Time Web Security Log Intelligence</span> &amp; SIEM-Lite Console</h1><p class="lead">A focused security telemetry platform built around an <strong>O(1) streaming parser</strong>, safe quarantine for malformed rows, and a multi-vector threat engine for SQL injection, XSS, directory traversal, and sliding-window brute-force activity.</p><div class="actions"><a class="btn primary" href="https://github.com/VanshikaShrivastava-web/loglens-security-log-analysis" target="_blank" rel="noreferrer">View source on GitHub ↗</a><a class="btn" href="#architecture">Explore architecture ↓</a></div><div class="status"><span class="dot"></span> PIPELINE ONLINE <span style="color:#526184">·</span> Flask + SQLite + Chart.js + Leaflet</div></section>
+    <section id="architecture"><div class="section-head"><div><div class="eyebrow">01 · engineering system</div><h2>Built for signal, not noise.</h2></div><p class="section-copy">Four composable pillars turn raw access logs into explainable, actionable security telemetry.</p></div><div class="grid"><article class="card pillar"><span class="number">01 / PARSE</span><h3>O(1) Memory-Bounded Generator Parser &amp; Quarantine</h3><p>Streams Common and Combined Log Format records one line at a time. Malformed rows are isolated, never allowed to terminate the analysis job.</p><span class="tag">bounded memory · resilient ingestion</span></article><article class="card pillar"><span class="number">02 / DETECT</span><h3>Canonical URL-Evasion Decoder + Regex Engine</h3><p>Decodes targets once before matching SQLi, XSS, and directory traversal signatures, then correlates three or more 401s in a sliding 60-second window.</p><span class="tag">SQLi · XSS · traversal · brute force</span></article><article class="card pillar"><span class="number">03 / ORCHESTRATE</span><h3>Async Background Job Queue &amp; GeoIP Threat Mapping</h3><p>Uploads become UUID-addressable background jobs. Aggregated reports connect attack timelines and top sources with fixture-backed geographic context.</p><span class="tag">ThreadPoolExecutor · Leaflet</span></article><article class="card pillar"><span class="number">04 / OPERATE</span><h3>SQLite RBAC, Live Rule Builder &amp; Alerts</h3><p>Admin workflows manage users and custom <code>signatures.json</code> rules, with SMTP or simulated email dispatch when severity thresholds are met.</p><span class="tag">auth · admin · alerting</span></article></div></section>
+    <section><div class="section-head"><div><div class="eyebrow">02 · data flow</div><h2>From log line to SOC signal.</h2></div><p class="section-copy">Every stage is observable, bounded, and designed to preserve enough context for investigation.</p></div><div class="card pipeline"><div class="diagram-wrap"><svg viewBox="0 0 1120 220" role="img" aria-label="LogLens processing pipeline"><defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#38bdf8"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path d="M190 110H248M410 110H468M630 110H688M850 110H908" stroke="url(#g)" stroke-width="2" stroke-dasharray="7 7"/><g fill="#0b1431" stroke="#2563eb"><rect x="8" y="65" width="182" height="90" rx="12"/><rect x="248" y="65" width="162" height="90" rx="12"/><rect x="468" y="65" width="162" height="90" rx="12"/><rect x="688" y="65" width="162" height="90" rx="12"/><rect x="908" y="65" width="204" height="90" rx="12"/></g><g fill="#f8fbff" text-anchor="middle" font-family="ui-monospace,monospace" font-size="13"><text x="99" y="100">LOG STREAM</text><text x="99" y="124" fill="#91a0bf" font-size="11">access.log / upload</text><text x="329" y="100">O(1) PARSER</text><text x="329" y="124" fill="#91a0bf" font-size="11">&amp; quarantine</text><text x="549" y="100">URL DECODER</text><text x="549" y="124" fill="#91a0bf" font-size="11">threat engine</text><text x="769" y="100">ASYNC QUEUE</text><text x="769" y="124" fill="#91a0bf" font-size="11">&amp; GeoIP</text><text x="1010" y="100">SOC CONSOLE</text><text x="1010" y="124" fill="#91a0bf" font-size="11">alerts + reports</text></g><circle cx="99" cy="45" r="4" fill="#38bdf8" filter="url(#glow)"/><circle cx="329" cy="45" r="4" fill="#38bdf8" filter="url(#glow)"/><circle cx="549" cy="45" r="4" fill="#38bdf8" filter="url(#glow)"/><circle cx="769" cy="45" r="4" fill="#38bdf8" filter="url(#glow)"/><circle cx="1010" cy="45" r="4" fill="#38bdf8" filter="url(#glow)"/></svg></div></div></section>
+    <section id="console"><div class="section-head"><div><div class="eyebrow">03 · product surface</div><h2>A console that tells the whole story.</h2></div><p class="section-copy">A multi-page workflow for ingestion, investigation, geographic context, and exportable evidence.</p></div><div class="route-grid"><article class="card route"><code>/dashboard</code><h3>Mission control</h3><p>Demo KPIs, pipeline health, attack timeline, threat vectors, and top attacker overview.</p></article><article class="card route"><code>/upload-logs</code><h3>Ingest telemetry</h3><p>Upload <code>.log</code> or <code>.txt</code> sources and poll the UUID-backed analysis job.</p></article><article class="card route"><code>/log-analysis</code><h3>Read the timeline</h3><p>Review lines streamed, detections per hour, malformed rows, and high-level trends.</p></article><article class="card route"><code>/threat-detection</code><h3>Investigate events</h3><p>Filter flagged events by source, target, timestamp, vector, and severity.</p></article><article class="card route"><code>/geoip-map</code><h3>Trace origins</h3><p>Explore attacking IPs on a Leaflet map with source counts and vector context.</p></article><article class="card route"><code>/reports</code><h3>Export evidence</h3><p>Inspect the latest JSON report and carry structured findings into a response workflow.</p></article></div></section>
+    <section id="gallery"><div class="section-head"><div><div class="eyebrow">04 · visual walkthrough</div><h2>See the signal in context.</h2></div><p class="section-copy">Drop real captures into <code>docs/screenshots/</code> and this gallery will pick them up automatically.</p></div><div class="gallery"><figure class="card shot"><img src="./screenshots/hero.png" alt="LogLens hero screen" onerror="this.style.display='none'"><div class="fallback"><div><strong>Hero console</strong><span>./screenshots/hero.png</span></div></div></figure><figure class="card shot"><img src="./screenshots/telemetry.png" alt="Log analysis telemetry screen" onerror="this.style.display='none'"><div class="fallback"><div><strong>Telemetry view</strong><span>./screenshots/telemetry.png</span></div></div></figure><figure class="card shot"><img src="./screenshots/geomap.png" alt="GeoIP threat map" onerror="this.style.display='none'"><div class="fallback"><div><strong>GeoIP map</strong><span>./screenshots/geomap.png</span></div></div></figure><figure class="card shot"><img src="./screenshots/admin.png" alt="LogLens admin panel" onerror="this.style.display='none'"><div class="fallback"><div><strong>Admin controls</strong><span>./screenshots/admin.png</span></div></div></figure></div></section>
+    <section id="quickstart"><div class="split"><article class="card"><div class="eyebrow">05 · run locally</div><h2>One command to start exploring.</h2><p style="margin-top:14px">Use the included Flask app and fixtures to move from a clean checkout to a live security console.</p><pre>pip install -r requirements.txt
+python app.py
+
+# open http://127.0.0.1:5000</pre></article><article class="card cred"><div class="eyebrow">demo access</div><h2>Admin credentials</h2><p style="margin-top:14px">Seeded automatically on first startup for local demonstration.</p><code>EMAIL&nbsp;&nbsp;&nbsp;&nbsp; admin@loglens.io</code><code>PASSWORD&nbsp; Admin@123</code><div class="status"><span class="dot"></span> SIMULATED SMTP READY</div></article></div></section>
+  </main>
+  <footer class="wrap"><span>LOGLENS / LOCAL ANALYSIS MODE / INDICATORS ARE NOT PROOF OF SUCCESSFUL COMPROMISE</span><a href="https://github.com/VanshikaShrivastava-web/loglens-security-log-analysis" target="_blank" rel="noreferrer">github ↗</a></footer>
+</body>
+</html>
