@@ -475,6 +475,17 @@ def load_demo():
     report = enrich_with_geo(analyze_stream(raw_log.splitlines()))
     return jsonify({"status": "completed", "report": report})
 
+
+@app.route("/api/health", methods=["GET"])
+def health_check():
+    """Provide a lightweight readiness check for the dashboard status control."""
+    try:
+        with get_db() as connection:
+            connection.execute("SELECT 1").fetchone()
+        return jsonify({"status": "online"})
+    except sqlite3.Error:
+        return jsonify({"status": "offline", "error": "Database unavailable"}), 503
+
 @app.route("/api/upload", methods=["POST"])
 def upload_log():
     if "file" not in request.files or not request.files["file"].filename:
