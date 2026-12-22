@@ -1,5 +1,9 @@
 # LogLens — Security Log Intelligence
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Render-46E3B7?style=for-the-badge&logo=render&logoColor=000)](https://loglens-security-log-analysis-pn5u.onrender.com)
+[![Portfolio](https://img.shields.io/badge/Portfolio-GitHub_Pages-2563EB?style=for-the-badge&logo=github)](https://vanshikashrivastava-web.github.io/loglens-security-log-analysis/)
+[![Research Paper](https://img.shields.io/badge/Research_Paper-IEEE_Style-0b0f26?style=for-the-badge&logo=markdown)](RESEARCH_PAPER.md)
+
 LogLens is a lightweight SIEM-style web application for turning Apache/Nginx access logs into actionable security telemetry. It combines a Python/Flask API, streaming parsing, regex threat signatures, background analysis jobs, interactive charts, GeoIP context, authentication, administration, and email alert workflows.
 
 ## Overview and architecture
